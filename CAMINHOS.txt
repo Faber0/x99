@@ -22,7 +22,14 @@ D:\X99\android\build.gradle.kts
 D:\X99\android\app\build.gradle.kts
 D:\X99\android\app\src\main\AndroidManifest.xml                         -> <queries> com os pacotes alvo
 D:\X99\android\app\src\main\res\values\strings.xml
-D:\X99\android\app\src\main\java\br\x99\permissoes\MainActivity.kt      -> painel: estado das permissoes + botao que abre a tela de permissoes
+D:\X99\android\gradle.properties
+D:\X99\android\app\src\main\java\br\x99\permissoes\MainActivity.kt      -> tela: estado, botoes BLOQUEAR / Restaurar (via Shizuku)
+D:\X99\android\app\src\main\java\br\x99\permissoes\ShellService.kt     -> roda os comandos pm/appops com privilegio de shell
+D:\X99\android\app\src\main\aidl\br\x99\permissoes\IShellService.aidl   -> interface do servico
+
+COMPILACAO DO APK (GitHub Actions)
+D:\X99\.github\workflows\build-apk.yml -> compila a cada push em android/; APK em Actions > Artifacts > X99-permissoes-apk
+Dependencia: Shizuku API 13.1.5 (app Shizuku precisa estar instalado e iniciado no celular)
 
 PACOTES ALVO (confirmar com auditar.bat)
 com.ubercab.driver   (Uber Driver)
@@ -31,4 +38,4 @@ Se mudar, editar: APPS em _config.bat  e  ALVOS em MainActivity.kt + <queries> n
 
 SDK / FERRAMENTAS
 adb.exe procurado em: PATH -> D:\SDK\platform-tools\ -> %LOCALAPPDATA%\Android\Sdk\platform-tools\
-Pacote do app X99: br.x99.permissoes   (minSdk 26, targetSdk 35)
+Pacote do app X99: br.x99.permissoes   (minSdk 26, targetSdk 35, versao 0.2)
