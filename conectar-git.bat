@@ -6,7 +6,7 @@ if not exist .git (
   git init -b main
   git remote add origin https://github.com/Faber0/X99.git
   git fetch origin
-  git reset origin/main
+  git reset --hard origin/main
   git branch --set-upstream-to=origin/main main
 )
 git status
