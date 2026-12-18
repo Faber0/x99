@@ -1,0 +1,34 @@
+PROJETO X99 - CAMINHOS DOS ARQUIVOS
+Criado em 17/12/2026
+
+PASTA RAIZ
+D:\X99\
+
+DOCUMENTACAO
+D:\X99\README.md                      -> passo a passo e avisos
+D:\X99\CAMINHOS.txt                   -> este arquivo
+D:\X99\conectar-git.bat               -> liga a pasta ao GitHub Faber0/X99 e abre no VS Code
+D:\X99\.gitignore                     -> arquivos ignorados pelo git
+
+SCRIPTS (PC Windows, via ADB / cabo USB)
+D:\X99\scripts\_config.bat            -> lista de pacotes alvo (APPS) e localizacao do adb.exe
+D:\X99\scripts\auditar.bat            -> lista pacotes uber/99 e estado de camera/microfone
+D:\X99\scripts\revogar.bat            -> pm revoke + appops ignore + flag user-fixed (camera e microfone)
+D:\X99\scripts\restaurar.bat          -> desfaz o bloqueio
+
+APP ANDROID (abrir a pasta android\ no Android Studio)
+D:\X99\android\settings.gradle.kts
+D:\X99\android\build.gradle.kts
+D:\X99\android\app\build.gradle.kts
+D:\X99\android\app\src\main\AndroidManifest.xml                         -> <queries> com os pacotes alvo
+D:\X99\android\app\src\main\res\values\strings.xml
+D:\X99\android\app\src\main\java\br\x99\permissoes\MainActivity.kt      -> painel: estado das permissoes + botao que abre a tela de permissoes
+
+PACOTES ALVO (confirmar com auditar.bat)
+com.ubercab.driver   (Uber Driver)
+com.app99.driver     (99 Motorista)
+Se mudar, editar: APPS em _config.bat  e  ALVOS em MainActivity.kt + <queries> no AndroidManifest.xml
+
+SDK / FERRAMENTAS
+adb.exe procurado em: PATH -> D:\SDK\platform-tools\ -> %LOCALAPPDATA%\Android\Sdk\platform-tools\
+Pacote do app X99: br.x99.permissoes   (minSdk 26, targetSdk 35)
